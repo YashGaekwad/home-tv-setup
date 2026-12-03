@@ -121,10 +121,10 @@ index c6ea9470..b24ed6b3 100644
              int lastRowStart = ((count - 1) / COLUMNS) * COLUMNS;
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/UtilityCard.java b/launcher/app/src/main/java/com/gathin/tvhome/UtilityCard.java
 new file mode 100644
-index 00000000..7e6e9668
+index 00000000..44c6e0ee
 --- /dev/null
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/UtilityCard.java
-@@ -0,0 +1,424 @@
+@@ -0,0 +1,427 @@
 +package com.gathin.tvhome;
 +
 +import android.content.Context;
@@ -325,7 +325,9 @@ index 00000000..7e6e9668
 +        GradientDrawable bg = new GradientDrawable();
 +        bg.setColor(0x59141822);
 +        bg.setCornerRadius(dp(28));
-+        bg.setStroke(Math.max(1, dp(1)), 0x24FFFFFF);
++        // One border width always (only its colour changes): a border that got thinner when focus left kept a
++        // sliver of the old accent along the top and left edges on this TV's GPU.
++        bg.setStroke(dp(2), 0x1FFFFFFF);
 +        box.setBackground(bg);
 +        box.setPadding(dp(30), dp(22), dp(30), dp(24));
 +
@@ -413,7 +415,8 @@ index 00000000..7e6e9668
 +        box.setContentDescription(r[0] + ", " + r[2] + " " + r[7] + ". " + r[8] + " " + r[9] + ". "
 +                + r[10] + " " + r[11] + ". " + r[15] + ". " + r[5]);
 +        box.setOnFocusChangeListener((v, has) -> {
-+            bg.setStroke(dp(has ? 2 : 1), has ? tint : 0x24FFFFFF);
++            bg.setStroke(dp(2), has ? tint : 0x1FFFFFFF);
++            view.invalidate();
 +            bg.setColor(has ? 0x80202536 : 0x59141822);
 +            if (has && host != null) host.onUtilityFocused();
 +        });
