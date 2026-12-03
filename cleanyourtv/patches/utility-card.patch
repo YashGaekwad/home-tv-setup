@@ -121,10 +121,10 @@ index c6ea9470..b24ed6b3 100644
              int lastRowStart = ((count - 1) / COLUMNS) * COLUMNS;
 diff --git a/launcher/app/src/main/java/com/gathin/tvhome/UtilityCard.java b/launcher/app/src/main/java/com/gathin/tvhome/UtilityCard.java
 new file mode 100644
-index 00000000..1945b67a
+index 00000000..7e6e9668
 --- /dev/null
 +++ b/launcher/app/src/main/java/com/gathin/tvhome/UtilityCard.java
-@@ -0,0 +1,413 @@
+@@ -0,0 +1,424 @@
 +package com.gathin.tvhome;
 +
 +import android.content.Context;
@@ -425,6 +425,17 @@ index 00000000..1945b67a
 +            }
 +            if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_UP) {
 +                if (host != null) host.onUtilityUp();
++                return true;
++            }
++            // Left / Right: the neighbouring tile. Android's own search jumped to the top bar's Inputs pill
++            // from the first tile, so the second tile could not be reached. Kept in the card at its ends.
++            if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_LEFT || keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT) {
++                int next = view.indexOfChild(v) + (keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT ? 1 : -1);
++                if (next >= 0 && next < view.getChildCount()) {
++                    view.getChildAt(next).requestFocus();
++                    v.playSoundEffect(android.view.SoundEffectConstants.getContantForFocusDirection(
++                            keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT ? View.FOCUS_RIGHT : View.FOCUS_LEFT));
++                }
 +                return true;
 +            }
 +            if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER || keyCode == android.view.KeyEvent.KEYCODE_ENTER) {
