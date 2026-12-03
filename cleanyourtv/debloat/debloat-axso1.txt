@@ -1,7 +1,10 @@
 # Xiaomi MiTV-AXSO1 (codename dangalFHD), Android TV 9 (SDK 28), "dangal" board family like axso0 and axso2.
 # Live TV app: com.android.tv. Stock launcher: com.google.android.tvlauncher.
 # Everything is DISABLED, not uninstalled. Comment out any line you want to keep.
-# Kept on purpose: voice assistant, Chromecast, Mi Cast/SmartShare/Miracast, firmware updates, every streaming app.
+# Kept on purpose: voice assistant, Chromecast, Mi Cast/SmartShare/Miracast, every streaming app.
+# Firmware updates were kept until Dec 2026, then turned off: Xiaomi's updater re-installed PatchWall twice (9 and 30 Nov 2026),
+# which switched it back on. PatchWall is now also removed for user 0 (pm uninstall -k --user 0); undo with
+# adb shell cmd package install-existing com.mitv.tvhome.atv
 
 # Xiaomi + Google telemetry
 com.miui.tv.analytics
@@ -22,6 +25,7 @@ com.mitv.tvhome.mitvplus
 com.xiaomi.mitv.tvmanager
 com.xiaomi.mitv.handbook
 com.xiaomo.tv.milegal
+com.xiaomi.mitv.updateservice
 
 # Preloaded apps
 com.xiaomi.mimusic2
