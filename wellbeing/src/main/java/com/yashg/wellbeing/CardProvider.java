@@ -39,9 +39,11 @@ public class CardProvider extends ContentProvider {
                 s1 = Usage.hm(top.get(0).getValue());
                 s1l = Usage.label(ctx, top.get(0).getKey());
             }
-            if (top.size() > 1 && top.get(1).getValue() >= 60_000L) {
-                s2 = Usage.hm(top.get(1).getValue());
-                s2l = Usage.label(ctx, top.get(1).getKey());
+            // Second figure: the next rest break, which changes through the evening (the second app adds little).
+            long next = Watcher.minutesToBreak(ctx);
+            if (next >= 0) {
+                s2 = Usage.hm(next * 60_000L);
+                s2l = "to a break";
             }
             // Last 7 days, in hours, oldest first.
             StringBuilder spark = new StringBuilder();
@@ -55,7 +57,7 @@ public class CardProvider extends ContentProvider {
             boolean heavy = d.totalMs >= 5 * 3_600_000L;
             String chip = wasted >= 30 * 60_000L ? "Left on " + Usage.hm(wasted)
                     : heavy ? "Lots of TV today"
-                    : toBreak >= 0 && toBreak <= 30 ? "Break in " + toBreak + " min" : "Balanced day";
+                    : toBreak == 0 ? "Time for a break" : "Balanced day";
             String accent = heavy || wasted >= 30 * 60_000L ? AMBER : BLUE;
             c.addRow(new Object[] {1, "Screen time", accent, Usage.hm(d.totalMs),
                     "Today " + Usage.hm(d.totalMs) + (s1.isEmpty() ? "" : "  ·  " + s1l + " " + s1), now, pkg,
