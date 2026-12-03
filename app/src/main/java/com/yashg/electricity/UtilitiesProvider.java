@@ -53,7 +53,7 @@ public class UtilitiesProvider extends ContentProvider {
                 d.append("  ·  ").append(new SimpleDateFormat("d MMM", Locale.US).format(s.latestDate)).append(" ")
                         .append(Store.kwh(s.latestKwh)).append(" ").append(Store.rupees(s.latestRupees));
             }
-            d.append("  ·  ~").append(Store.rupees(s.monthEndBill)).append(" by month end");
+            d.append("  ·  ~").append(Store.rupees(s.monthEndBill)).append(" by ").append(s.endName);
             if (s.nightShare >= 0) d.append("  ·  night ").append(Math.round(100 * s.nightShare)).append("%");
             StringBuilder spark = new StringBuilder();
             for (int i = Math.max(0, s.values.size() - 14); i < s.values.size(); i++) {
@@ -63,14 +63,37 @@ public class UtilitiesProvider extends ContentProvider {
             String day = s.latestDate == null ? "" : new SimpleDateFormat("d MMM", Locale.US).format(s.latestDate);
             c.addRow(new Object[] {1, "Electricity", Store.accent(s.level), Store.rupees(s.billSoFar), d.toString(), s.time,
                     getContext().getPackageName(), s.level, Store.alertLine(s),
-                    "so far in " + s.monthName,
+                    s.monthName + " bill so far",
                     Store.kwh(s.monthKwh), "used",
-                    Store.rupees(s.monthEndBill), "by month end",
+                    Store.rupees(s.monthEndBill), "by " + s.endName,
                     s.latestKwh >= 0 ? Store.rupees(s.latestRupees) : "", day.isEmpty() ? "" : "on " + day,
                     spark.toString(), Store.chip(s)});
         }
         c.setNotificationUri(getContext().getContentResolver(), ROWS);
+        refreshIfOld(s.time);
         return c;
+    }
+
+    private static long lastKick;
+
+    /**
+     * The home screen asks for the card every time it shows. Android put this rarely-opened app in its "never used"
+     * standby group and dropped the two-hourly job, so the card only updated when the app was opened. Now a card
+     * older than the refresh period starts a refresh from here (at most every 15 minutes), and the job is put back;
+     * the card redraws itself when the new reading is saved (notifyChange).
+     */
+    private void refreshIfOld(long time) {
+        long now = System.currentTimeMillis();
+        if (now - time < Refresher.PERIOD_MS || now - lastKick < 15 * 60 * 1000L) return;
+        lastKick = now;
+        final android.content.Context app = getContext().getApplicationContext();
+        new android.os.Handler(android.os.Looper.getMainLooper()).post(() -> {
+            try {
+                Refresher.schedule(app);
+                Refresher.get(app).refresh();
+            } catch (Exception ignored) {
+            }
+        });
     }
 
     @Override

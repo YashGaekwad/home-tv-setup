@@ -132,15 +132,15 @@ public class MainActivity extends Activity implements Scraper.Listener {
             todaySub.setText(dayName.format(s.latestDate) + (s.prevKwh >= 0 ? "  ·  day before " + Store.kwh(s.prevKwh) : ""));
         }
         monthVal.setText(Store.kwh(s.monthKwh));
-        monthSub.setText(s.monthName + " so far  ·  " + String.format(Locale.US, "%.1f", s.perDay) + " a day");
+        monthSub.setText(s.monthName + " bill so far  ·  " + String.format(Locale.US, "%.1f", s.perDay) + " a day");
         billVal.setText(Store.rupees(s.billSoFar));
         billSub.setText("if billed today  ·  " + Store.kwh(s.monthKwh));
         estVal.setText(Store.rupees(s.monthEndBill));
-        estSub.setText("month end  ·  about " + Store.kwh(s.monthEndKwh));
+        estSub.setText("bill on " + s.endName + "  ·  about " + Store.kwh(s.monthEndKwh));
 
         banner.setText(Store.alertLine(s));
         banner.setTextColor(android.graphics.Color.parseColor(Store.accent(s.level)));
-        todLine.setText(s.tod.isEmpty() ? "" : "Time of day this month:  " + String.join("  ·  ", s.tod));
+        todLine.setText(s.tod.isEmpty() ? "" : "Time of day this bill:  " + String.join("  ·  ", s.tod));
         todLine.setVisibility(s.tod.isEmpty() ? View.GONE : View.VISIBLE);
 
         int from = Math.max(0, s.values.size() - 30);
