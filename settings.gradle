@@ -13,4 +13,4 @@ dependencyResolutionManagement {
     }
 }
 rootProject.name = "electricity"
-include ':app', ':gestures'
+include ':app', ':gestures', ':wellbeing'

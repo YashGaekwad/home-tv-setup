@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">TV Wellbeing</string>
+    <string name="service_desc">Notices remote presses to tell watching from a TV left on, and shows the rest reminder. It does not read what is on screen.</string>
+</resources>

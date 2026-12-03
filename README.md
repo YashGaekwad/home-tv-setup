@@ -77,6 +77,31 @@ cd .. && TV_HOST=<tv ip> tools/theme.sh ../mgvcl-tv/cleanyourtv/themes/axso1
 Themes: copy a `themes/<tv>/config.json` into a folder with its wallpaper (`axso1` includes the glass wallpaper
 from the cleanyourtv repo, MIT licence, © Gathin; `axso2` used a family photo that is not stored here) and push it with `tools/theme.sh`.
 
+## TV Wellbeing app
+
+`wellbeing/` (`com.yashg.wellbeing`) shows how the TV is used, as a second tile on the home card and in its own app:
+
+- **Screen time** today and over 7 days, per app, from Android's own usage records (the home screen and settings
+  don't count). This TV's clock restarts at 1977 after a reboot until it syncs, which upsets Android's older
+  records, so the app also keeps each day itself.
+- **Left on**: the TV on with no remote press for 45 min while nothing plays, or 3 h while a video plays. From
+  then on each minute counts, with a rough cost (assumes about 80 W at ₹7 a unit).
+- **Rest reminder**: after 2 hours of watching in one go, a note shows in the corner for 15 seconds, then again
+  every 2 hours. Turning the TV off for 5 minutes starts a new stretch.
+
+It has no internet permission. The background part is an accessibility service that only sees remote key presses,
+never what's on screen, and never blocks a key. Setup, once, from the PC:
+
+```bash
+adb shell appops set com.yashg.wellbeing GET_USAGE_STATS allow
+adb shell settings put secure enabled_accessibility_services com.yashg.wellbeing/com.yashg.wellbeing.Watcher
+adb shell settings put secure accessibility_enabled 1
+adb shell dumpsys deviceidle whitelist +com.yashg.wellbeing
+```
+
+With two sources (Electricity and Screen time) the launcher card shows two narrower tiles side by side, without the
+third figure and the bar chart (see `cleanyourtv/patches/utility-card.patch`).
+
 ## Security notes
 
 - The MGVCL password is never in this repo or on the PC: `set-login.ps1` sends it once to the TV, where it is

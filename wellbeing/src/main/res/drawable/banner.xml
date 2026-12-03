@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp" android:height="180dp"
+    android:viewportWidth="320" android:viewportHeight="180">
+    <path android:fillColor="#141B2A" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#10213A" android:pathData="M0,120h320v60h-320z" />
+    <!-- an hourglass -->
+    <path android:fillColor="#0A84FF"
+        android:pathData="M120,30h80v12h-8c0,22 -14,34 -24,48c10,14 24,26 24,48h8v12h-80v-12h8c0,-22 14,-34 24,-48c-10,-14 -24,-26 -24,-48h-8z" />
+    <path android:fillColor="#141B2A"
+        android:pathData="M142,42h36c-2,16 -10,26 -18,36c-8,-10 -16,-20 -18,-36zM146,138c2,-12 8,-20 14,-28c6,8 12,16 14,28z" />
+</vector>
